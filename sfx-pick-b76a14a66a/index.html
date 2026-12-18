@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>萌寵派對・音效試聽（第 1 批）</title>
+<style>
+:root{--bg:#fff7ec;--card:#fff;--ink:#4a3424;--sub:#8a6f5a;--pri:#ff8a3d;--pri2:#ffb86b;--ok:#3fb36b;--line:#f1dfc9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 120px}
+h1{font-size:22px;margin:6px 0 4px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border-radius:20px;padding:14px;margin:0 0 16px;box-shadow:0 3px 0 var(--line)}
+.card h2{font-size:18px;margin:0}
+.card .use{color:var(--sub);font-size:13px;margin:2px 0 10px}
+.card code{background:#fbefe0;border-radius:6px;padding:0 5px;font-size:12px}
+.stage{position:relative;height:170px;border-radius:16px;background:linear-gradient(#bfe8ff,#e6f7ff 60%,#c9ef9e 60%,#b6e388);overflow:hidden;margin-bottom:10px}
+.stage.bg{background-size:cover;background-position:center}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:#fffdf9}
+.opt.sel{border-color:var(--ok);background:#f0fbf3}
+.opt .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--pri);color:#fff;font-size:18px;cursor:pointer;box-shadow:0 3px 0 #d8651c}
+.opt .play:active{transform:translateY(2px);box-shadow:0 1px 0 #d8651c}
+.opt.old .play{background:#b8a594;box-shadow:0 3px 0 #8d7a69}
+.opt .txt{flex:1;min-width:0}
+.opt .n{font-weight:700;font-size:15px}
+.opt .d{color:var(--sub);font-size:12px}
+.opt .pick{flex:none;border:2px solid var(--ok);color:var(--ok);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer}
+.opt.sel .pick{background:var(--ok);color:#fff}
+.opt.playing .play{background:var(--ok);box-shadow:0 3px 0 #2a8a4f}
+/* click stage */
+.gbtn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 40px;border-radius:22px;background:linear-gradient(#ffc04d,#ff8a3d);color:#fff;font-size:24px;font-weight:800;border:4px solid #fff;box-shadow:0 6px 0 #d8651c;text-shadow:0 2px 0 #c85a12}
+.gbtn.press{animation:press .32s ease-out}
+@keyframes press{0%{transform:translate(-50%,-50%) scale(1)}30%{transform:translate(-50%,-46%) scale(.88,.82);box-shadow:0 2px 0 #d8651c}65%{transform:translate(-50%,-52%) scale(1.06)}100%{transform:translate(-50%,-50%) scale(1)}}
+.ring{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:4px solid #fff;opacity:0;pointer-events:none}
+.ring.go{animation:ring .45s ease-out}
+@keyframes ring{0%{opacity:.9;transform:scale(.5)}100%{opacity:0;transform:scale(5)}}
+/* merge stage */
+.ani{position:absolute;top:50%;width:80px;height:80px;margin-top:-40px;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0}
+.big .ani{width:96px;height:96px;margin-top:-48px}
+.ani.L{left:50%;margin-left:-40px}.ani.R{left:50%;margin-left:-40px}.ani.N{left:50%;margin-left:-55px;width:110px;height:110px;margin-top:-55px}
+.big .ani.L,.big .ani.R{margin-left:-48px}.big .ani.N{width:140px;height:140px;margin-left:-70px;margin-top:-70px}
+.go .ani.L{animation:inL .38s ease-in forwards}
+.go .ani.R{animation:inR .38s ease-in forwards}
+.go .ani.N{animation:pop .55s .36s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes inL{0%{opacity:1;transform:translateX(-130px) rotate(-10deg)}95%{opacity:1;transform:translateX(-18px) rotate(0)}100%{opacity:0;transform:translateX(-10px) scale(.6)}}
+@keyframes inR{0%{opacity:1;transform:translateX(130px) rotate(10deg)}95%{opacity:1;transform:translateX(18px) rotate(0)}100%{opacity:0;transform:translateX(10px) scale(.6)}}
+@keyframes pop{0%{opacity:1;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+.go .ani.L,.go .ani.R{}
+.p{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;opacity:0}
+.flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#fff8 30%,#fff0 60%);opacity:0;pointer-events:none}
+.go .flash{animation:flash .5s .34s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.star{position:absolute;left:50%;top:50%;font-size:22px;opacity:0;margin:-12px}
+/* music stage */
+.mus .dance{position:absolute;bottom:14px;width:62px;height:62px;background-size:contain;background-repeat:no-repeat;background-position:center bottom}
+.mus.on .dance{animation:hop .5s ease-in-out infinite alternate}
+.mus.on .dance:nth-child(2){animation-delay:.25s}
+.mus.on .dance:nth-child(3){animation-delay:.12s}
+@keyframes hop{0%{transform:translateY(0) scale(1.04,.96)}100%{transform:translateY(-16px) scale(.97,1.03)}}
+.note{position:absolute;font-size:22px;opacity:0}
+.mus.on .note{animation:float 2.4s linear infinite}
+.mus.on .note:nth-of-type(2){animation-delay:.8s}.mus.on .note:nth-of-type(3){animation-delay:1.6s}
+@keyframes float{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) rotate(20deg)}}
+.prog{height:4px;background:#0002;border-radius:2px;margin-top:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok)}
+.note-s{font-size:12px;color:var(--sub);margin:8px 2px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .sum{flex:1;font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{border:0;background:var(--pri);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;box-shadow:0 3px 0 #d8651c;cursor:pointer}
+.foot{font-size:12px;color:var(--sub);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐾 萌寵派對・音效試聽（第 1 批）</h1>
+  <p class="lead">按 ▶ 會播動畫＋聲音。喜歡哪個就按「選這個」。<br>全部選完，按下面的「複製結果」貼給 Claude。<br>灰色的是遊戲<b>現在</b>的聲音，給你對照。</p>
+  <div id="list"></div>
+  <p class="foot">新聲音來自 casper.tw（免費、可商用）。音樂這裡只放前 75 秒試聽。<br>音量還沒調。換進遊戲時，我會調成跟其他聲音一樣大。<br>選完這頁會刪掉。</p>
+</div>
+<div class="bar"><div class="in"><div class="sum" id="sum">還沒選</div><button id="copy">複製結果</button></div></div>
+<script>
+const SLOTS=[
+ {key:'bgm_merge',type:'music',title:'🎵 合成動物的背景音樂',use:'用在：合成動物',bg:'img/bg_merge.jpg',dance:['chick','pig','penguin'],opts:[
+  {f:'old_bgm_merge.ogg',n:'現在的',d:'程式做的，16 秒一直重複',old:1},
+  {f:'bgm-000169.mp3',n:'候選 1：Sunny Side Strum',d:'烏克麗麗＋拍手＋鐘琴，陽光開朗'},
+  {f:'bgm-000500.mp3',n:'候選 2：Whiskers and Xylophone',d:'木琴＋單簧管，俏皮，適合寵物'},
+  {f:'bgm-000440.mp3',n:'候選 3：Strawberry Bell Pop',d:'可愛電子音＋鈴聲，甜美俏皮'}]},
+ {key:'bgm_calm',type:'music',title:'🎵 大廳＋休閒遊戲的背景音樂',use:'用在：大廳、2048、倒水、方塊等 15 款',bg:'img/bg_2048.jpg',dance:['rabbit','frog','parrot'],opts:[
+  {f:'old_bgm_calm.ogg',n:'現在的',d:'程式做的，22 秒一直重複',old:1},
+  {f:'bgm-000162.mp3',n:'候選 1：Curious Block Shuffle',d:'馬林巴＋木魚，輕巧，給益智遊戲'},
+  {f:'bgm-000580.mp3',n:'候選 2：Polka Dot Sunshine',d:'烏克麗麗＋鐵琴，可愛輕快'},
+  {f:'bgm-000218.mp3',n:'候選 3：Easy Lobby Hours（比較溫和）',d:'輕柔電子節拍，放鬆，不吵'}]},
+ {key:'click',type:'click',title:'👆 按鈕聲',use:'用在：全部按鈕（最常聽到）',opts:[
+  {f:'old_click.ogg',n:'現在的',d:'Kenney 免費音效',old:1},
+  {f:'ui-click-crisp.mp3',n:'候選 1：清脆點擊',d:'乾淨、短'},
+  {f:'ui-click-wooden.mp3',n:'候選 2：木頭敲擊',d:'比較溫暖'},
+  {f:'fantasy-marker-bounce.mp3',n:'候選 3：標記彈跳',d:'有一點彈跳感，比較可愛'}]},
+ {key:'merge',type:'merge',title:'🐣 合成聲（小）',use:'用在：兩隻動物合成',a:'chick',b:'frog',opts:[
+  {f:'old_merge.ogg',n:'現在的',d:'Kenney 免費音效',old:1},
+  {f:'arcade-jump-pop.mp3',n:'候選 1：啵彈聲',d:'很短的「啵」'},
+  {f:'potion-bottle-cork-pop-magical-fizz.mp3',n:'候選 2：瓶塞啵＋冒泡',d:'啵一聲加一點魔法亮亮'},
+  {f:'fantasy-spell-flash.mp3',n:'候選 3：閃光魔法',d:'短短的魔法閃光'}]},
+ {key:'merge_big',type:'merge',big:1,title:'🐵 合成聲（大）',use:'用在：合成出大動物',a:'penguin',b:'monkey',opts:[
+  {f:'old_merge_big.ogg',n:'現在的',d:'Kenney 免費音效',old:1},
+  {f:'fanfare-trophy-bell.mp3',n:'候選 1：獎盃鐘響',d:'像拿到獎盃'},
+  {f:'ui-confirm-sparkle.mp3',n:'候選 2：閃爍答對音',d:'亮晶晶上升'},
+  {f:'rare-item-glint-drop.mp3',n:'候選 3：稀有道具閃光',d:'比較華麗'}]},
+];
+const picks=JSON.parse(localStorage.getItem('pp_sfx_pick1')||'{}');
+const list=document.getElementById('list');
+let curMusic=null,curBtn=null,curStage=null,raf=0;
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function stageFor(s){
+  const st=el('div','stage');
+  if(s.type==='click'){st.append(el('div','gbtn','開始'),el('div','ring'))}
+  else if(s.type==='merge'){
+    if(s.big)st.classList.add('big');
+    const L=el('div','ani L'),R=el('div','ani R'),N=el('div','ani N');
+    L.style.backgroundImage=R.style.backgroundImage=`url(img/${s.a}.png)`;N.style.backgroundImage=`url(img/${s.b}.png)`;
+    st.append(L,R,N,el('div','flash'));
+    for(let i=0;i<10;i++){const p=el('div','p');p.style.background=['#ffd54a','#ff8a3d','#ff6fa5','#7fd3ff'][i%4];st.append(p)}
+    if(s.big)for(let i=0;i<6;i++)st.append(el('div','star','⭐'));
+  } else {
+    st.classList.add('bg','mus');st.style.backgroundImage=`url(${s.bg})`;
+    s.dance.forEach((a,i)=>{const d=el('div','dance');d.style.backgroundImage=`url(img/${a}.png)`;d.style.left=(18+i*30)+'%';st.append(d)});
+    ['🎵','🎶','🎵'].forEach((n,i)=>{const e=el('div','note',n);e.style.left=(25+i*25)+'%';e.style.bottom='70px';st.append(e)});
+  }
+  return st;
+}
+function burst(st,big){
+  st.querySelectorAll('.p,.star').forEach((p,i,arr)=>{
+    const a=i/arr.length*Math.PI*2,r=(big?110:70)+Math.random()*30;
+    p.animate([{opacity:1,transform:'translate(0,0) scale(1)'},{opacity:0,transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*.7}px) scale(.4)`}],{duration:big?700:500,delay:360,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+  });
+}
+function stopMusic(){if(curMusic){curMusic.pause();curMusic=null}if(curBtn){curBtn.closest('.opt').classList.remove('playing');curBtn.textContent='▶';curBtn=null}if(curStage)curStage.classList.remove('on');cancelAnimationFrame(raf)}
+function playSfx(s,st,o){
+  const au=new Audio('a/'+o.f);
+  if(s.type==='click'){const b=st.querySelector('.gbtn'),r=st.querySelector('.ring');[b,r].forEach(x=>{x.classList.remove('press','go');void x.offsetWidth});b.classList.add('press');r.classList.add('go');au.play()}
+  else{st.classList.remove('go');void st.offsetWidth;st.classList.add('go');burst(st,s.big);setTimeout(()=>au.play(),340)}
+}
+function playMusic(s,st,o,btn){
+  if(curBtn===btn){stopMusic();return}
+  stopMusic();
+  const au=new Audio('a/'+o.f);au.loop=true;au.play();curMusic=au;curBtn=btn;curStage=st;
+  btn.textContent='■';btn.closest('.opt').classList.add('playing');st.classList.add('on');
+  const bar=btn.closest('.opt').querySelector('.prog i');
+  const tick=()=>{if(au.duration)bar.style.width=(au.currentTime/au.duration*100)+'%';raf=requestAnimationFrame(tick)};tick();
+}
+function render(){
+  list.innerHTML='';
+  SLOTS.forEach(s=>{
+    const c=el('div','card');c.append(el('h2','',s.title),el('div','use',s.use+'　<code>'+s.key+'</code>'));
+    const st=stageFor(s);c.append(st);
+    const box=el('div','opts');
+    s.opts.forEach((o,i)=>{
+      const r=el('div','opt'+(o.old?' old':'')+(picks[s.key]===i?' sel':''));
+      const b=el('button','play','▶');b.setAttribute('aria-label','播放 '+o.n);
+      b.onclick=()=>s.type==='music'?playMusic(s,st,o,b):playSfx(s,st,o);
+      const t=el('div','txt');t.append(el('div','n',o.n),el('div','d',o.d));
+      if(s.type==='music')t.append(el('div','prog','<i></i>'));
+      const p=el('button','pick',picks[s.key]===i?'✓ 已選':'選這個');
+      p.onclick=()=>{picks[s.key]=i;localStorage.setItem('pp_sfx_pick1',JSON.stringify(picks));const keep=curBtn&&curBtn.closest('.card')===c;if(!keep)stopMusic();updateCard(c,s);sum()};
+      r.append(b,t,p);box.append(r);
+    });
+    c.append(box);
+    if(s.type==='music')c.append(el('p','note-s','再按一次 ■ 就停。一次只會播一首。'));
+    list.append(c);
+  });
+  sum();
+}
+function updateCard(c,s){c.querySelectorAll('.opt').forEach((r,i)=>{r.classList.toggle('sel',picks[s.key]===i);r.querySelector('.pick').textContent=picks[s.key]===i?'✓ 已選':'選這個'})}
+function label(i){return i===0?'維持現在的':'選 '+i}
+function sumText(){return SLOTS.map(s=>s.key+' '+(picks[s.key]==null?'還沒選':label(picks[s.key]))).join('、')}
+function sum(){const n=SLOTS.filter(s=>picks[s.key]!=null).length;document.getElementById('sum').textContent=n===SLOTS.length?'全部選好了 👍':`已選 ${n} / ${SLOTS.length}`}
+document.getElementById('copy').onclick=async()=>{const t='試聽第 1 批：'+sumText();try{await navigator.clipboard.writeText(t);document.getElementById('sum').textContent='已複製，貼給 Claude 就好'}catch{prompt('複製這段文字：',t)}};
+render();
+</script>
+</body>
+</html>
