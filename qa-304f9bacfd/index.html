@@ -81,6 +81,7 @@
   .acts button.red { background:#c8323c; } .acts button.grn { background:#3d8a4e; }
   .row button.go { padding:4px 10px; font-size:12px; margin-top:6px; }
   body.remote .acts, body.remote button.go, body.remote .cmd, body.remote .acts + .hint { display:none; }
+  @media (max-width:640px) { html, body { overflow-x:hidden; } #drawer { width:100vw; } }
   #toast { position:fixed; left:50%; top:64px; transform:translateX(-50%); background:#222d; color:#fff; padding:10px 16px; border-radius:10px; font-size:14px; z-index:99; display:none; max-width:70vw; }
   .row .fn { font-family:Consolas,monospace; font-weight:400; font-size:11px; color:#9a8b7b; margin-left:8px; }
   .tip.one { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
@@ -203,7 +204,7 @@ function render(st) {
   document.getElementById('lanes').innerHTML = lanesHtml(st, max);
   document.getElementById('wait').innerHTML = st.waiting.length ? '⏳ 排隊中：' + st.waiting.map((w) => esc(w.by) + '（' + esc(w.what) + '）').join('、') : '';
   if (!d) { document.getElementById('stamp').textContent = '第一次整理資料中，約 10 秒…'; return; }
-  document.getElementById('stamp').textContent = `紀錄整理到 ${d.at}（每 10 秒更新；跑道每 2 秒）`;
+  document.getElementById('stamp').textContent = `紀錄整理到 ${d.at}${REMOTE ? '' : '（每 10 秒更新；跑道每 2 秒）'}`;
   document.getElementById('games').innerHTML = d.items.filter((x) => x.kind !== 'sys').map((it) => card(it, st.lanes, d.kinds)).join('');
   document.getElementById('sys').innerHTML = d.items.filter((x) => x.kind === 'sys').map((it) => card(it, st.lanes, d.kinds)).join('');
   document.getElementById('log').innerHTML = '<tr><th>時間</th><th>誰</th><th>哪個</th><th>做什麼</th><th></th><th>備註</th><th>commit</th></tr>' +
