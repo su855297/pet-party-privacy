@@ -6,7 +6,7 @@
   css.textContent = '#gt{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:none;gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#0006;font:15px sans-serif;box-sizing:border-box}#gt>*{flex:1 1 auto;min-width:0;height:42px;border:0;border-radius:10px;background:#fff;color:#333;font-size:15px;padding:0 4px;text-align:center}#gt .c{background:#ff8c3c;color:#fff;font-weight:bold}#gm{position:fixed;inset:0;z-index:100000;display:none;background:#000a;padding:16px;font:16px sans-serif}#gm div{background:#fff;border-radius:14px;padding:14px;max-width:480px;margin:8vh auto;color:#333}#gm textarea{width:100%;height:34vh;box-sizing:border-box;font-size:12px}#gm button{width:100%;height:46px;margin-top:8px;border:0;border-radius:10px;background:#ff8c3c;color:#fff;font-size:16px}';
   document.head.appendChild(css);
   var bar = document.createElement('div'); bar.id = 'gt'; document.body.appendChild(bar);
-  var gm = document.createElement('div'); gm.id = 'gm'; gm.innerHTML = '<div><b id="gh"></b><textarea readonly></textarea><button id="gx">關閉</button></div>'; document.body.appendChild(gm);
+  var gm = document.createElement('div'); gm.id = 'gm'; gm.innerHTML = '<div><b id="gh"></b><textarea readonly></textarea><button id="gx">關閉</button> <button id="gc">清除紀錄</button></div>'; document.body.appendChild(gm);
   // 遊戲會吃掉觸控：按鈕列上的觸控不要傳下去
   [bar, gm].forEach(function (n) { ['touchstart', 'touchmove', 'touchend', 'mousedown', 'mouseup', 'pointerdown', 'pointerup'].forEach(function (e) { n.addEventListener(e, function (v) { v.stopPropagation(); }); }); });
   var find = function (n) { var c = n.getComponent('PetGuard'); if (c) return c; for (var i = 0; i < n.children.length; i++) { c = find(n.children[i]); if (c) return c; } return null; };
@@ -31,6 +31,13 @@
   }, 'c');
   document.getElementById('gx').onclick = function () { gm.style.display = 'none'; };
   var mark = function () { copy.textContent = '複製(' + plays.length + ')'; }; mark();
+  // 清除要按兩下，免得按錯
+  var gc = document.getElementById('gc'), sure = 0;
+  gc.onclick = function () {
+    if (!sure) { gc.textContent = '再按一次就清掉'; sure = setTimeout(function () { sure = 0; gc.textContent = '清除紀錄'; }, 3000); return; }
+    clearTimeout(sure); sure = 0; gc.textContent = '清除紀錄'; plays = []; try { localStorage.removeItem(KEY); } catch (e) {}
+    mark(); gm.style.display = 'none';
+  };
   var rec = null, last = '';
   setInterval(function () {
     var g = G(); bar.style.display = g ? 'flex' : 'none'; if (!g || !g.def) return;
