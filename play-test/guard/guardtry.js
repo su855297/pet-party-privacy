@@ -21,7 +21,7 @@
   add('答案', function () { go(lv); setTimeout(function () { var g = G(); if (g) { auto = true; g.debugSolve(); } }, 700); });
   // 少留幾個點：離直線 3 點以內的拿掉
   var thin = function (p) { if (p.length < 3) return p; var a = p[0], b = p[p.length - 1], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), m = 0, k = 0; for (var i = 1; i < p.length - 1; i++) { var d = L < 1 ? Math.hypot(p[i][0] - a[0], p[i][1] - a[1]) : Math.abs(dx * (p[i][1] - a[1]) - dy * (p[i][0] - a[0])) / L; if (d > m) { m = d; k = i; } } return m < 3 ? [a, b] : thin(p.slice(0, k + 1)).slice(0, -1).concat(thin(p.slice(k))); };
-  var text = function () { return '護寵紀錄 換邊推版1\n' + plays.map(function (o) { return [o.l, o.e === 'win' ? 'W' : 'L', o.s, o.st, 'r' + o.r, 'h' + o.h].join(',') + '|' + o.p.map(function (r) { return r.map(function (q) { return q.join(','); }).join(' '); }).join('/'); }).join('\n'); };
+  var text = function () { return '護寵紀錄 換邊推版2\n' + plays.map(function (o) { return [o.l, o.e === 'win' ? 'W' : 'L', o.s, o.st, 'r' + o.r, 'h' + o.h].join(',') + '|' + o.p.map(function (r) { return r.map(function (q) { return q.join(','); }).join(' '); }).join('/'); }).join('\n'); };
   var copy = add('', function () {
     if (!plays.length) { return; }
     var t = text(), ta = gm.querySelector('textarea'); ta.value = t; gm.style.display = 'block';
