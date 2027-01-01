@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>萌寵派對 試玩</title></head>
+<body style="font-family:sans-serif;text-align:center;padding-top:30vh;background:#fff6e6;color:#5a3a1e">
+<p>準備中…</p>
+<script>
+// 自己試玩用：把存檔補成「玩很久的玩家」，大衝刺三種模式都開(射擊模式只在這個存檔裡打開)。原本的存檔先備份一份。
+(function () {
+  var K = 'merge_animals_save_v1', old = localStorage.getItem(K), s = {};
+  try { s = JSON.parse(old || '{}') || {}; } catch (e) { s = {}; }
+  if (old && !localStorage.getItem(K + '_before_try')) localStorage.setItem(K + '_before_try', old);
+  var up = function (k, v) { s[k] = Math.max(+s[k] || 0, v); };
+  up('level', 12); up('clears', 40); up('best2048', 3000);
+  up('tileLevel', 12); up('bestTile', 12); up('bestWater', 12); up('bestArrow', 12); up('bestPark', 12); up('bestScrew', 12); up('bestSmash', 12); up('bestPixel', 12);
+  up('rushLevel', 21); up('bestRush', 21); up('rushGunStage', 8);
+  s.energy = 99;
+  s.played = (s.played || []).concat(['gameMerge', 'game2048', 'gameBlock', 'gameTile', 'gameWater', 'gameArrow', 'gamePark', 'gameRush']).filter(function (v, i, a) { return a.indexOf(v) === i; });
+  s.remote = Object.assign({}, s.remote, { rush_gun_on: 1 });
+  s.tutSeen = (s.tutSeen || []).concat(['gameRush', 'rush', 'rushFork', 'rushSlam', 'rushSkill']).filter(function (v, i, a) { return a.indexOf(v) === i; });
+  localStorage.setItem(K, JSON.stringify(s));
+  location.replace('index.html?v=' + Date.now());
+})();
+</script></body></html>
