@@ -13,6 +13,14 @@
   up('tileLevel', 12); up('bestTile', 12); up('bestWater', 12); up('bestArrow', 12); up('bestPark', 12); up('bestScrew', 12); up('bestSmash', 12); up('bestPixel', 12);
   up('rushLevel', 21); up('bestRush', 21); up('rushGunStage', 8);
   s.energy = 99;
+  // 網址加 ?all：射擊 100 關全開＋九隻 3 星英雄(只在這個測試網頁)
+  if (/all/.test(location.search)) {
+    s.rushGunStage = 100;
+    var td = s.td = s.td || { level: 0 }, h = td.heroes = td.heroes || {};
+    h.cards = ['shiba', 'rabbit', 'penguin', 'pig', 'beaver', 'cat', 'owl', 'panda', 'fox'].map(function (k, i) { return { id: 900 + i, kind: k, star: 3 }; });
+    h.on = 900; h.opened = 1; h.nextId = 1000;
+    s.rushTeam = ['shiba', 'rabbit', 'penguin'];
+  }
   s.played = (s.played || []).concat(['gameMerge', 'game2048', 'gameBlock', 'gameTile', 'gameWater', 'gameArrow', 'gamePark', 'gameRush']).filter(function (v, i, a) { return a.indexOf(v) === i; });
   s.remote = Object.assign({}, s.remote, { rush_gun_on: 1 });
   s.tutSeen = (s.tutSeen || []).concat(['gameRush', 'rush', 'rushFork', 'rushSlam', 'rushSkill']).filter(function (v, i, a) { return a.indexOf(v) === i; });
